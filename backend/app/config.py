@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     llm_api_key: Optional[str] = ""
     llm_system_prompt: str = "You are a helpful, extremely brief, low-latency voice assistant. Keep answers to 1-2 sentences max."
 
+    # Security settings for Public Spaces (WebSocket auth via query params)
+    api_token: Optional[str] = ""
+
     # TTS settings
     # Can be "kokoro" or "mock" (fallback)
     tts_model: str = "kokoro"

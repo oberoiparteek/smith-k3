@@ -5,7 +5,9 @@ import { TranscriptFeed } from './components/TranscriptFeed'
 import { ControlBar } from './components/ControlBar'
 import { LatencyPanel } from './components/LatencyPanel'
 
-const WS_URL = '/ws'  // proxied by Vite to ws://localhost:8000/ws
+// If deploying split (e.g. Vercel frontend + HF backend), set VITE_WS_URL on Vercel.
+// Otherwise, defaults to relative /ws for unified server build or local proxy.
+const WS_URL = import.meta.env.VITE_WS_URL || '/ws'
 
 export default function App() {
   const agent = useVoiceAgent(WS_URL)

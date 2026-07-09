@@ -17,7 +17,18 @@ from .utils.telemetry import LatencyTracker
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("v2v-backend")
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI(title="Smith-K3 Voice-to-Voice AI Agent Backend")
+
+# Allow Vercel frontend domains to make HTTP calls if necessary
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # For POC, allow all. In production, restrict to Vercel/domain.
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Initialize pipeline processors globally to share model weights across connections
 logger.info("Initializing pipeline processors...")
@@ -267,7 +278,14 @@ async def tts_worker(state: ConnectionState) -> None:
 # ---------------------------------------------------------------------------
 
 @app.websocket("/ws")
-async def websocket_endpoint(websocket: WebSocket) -> None:
+async def websocket_endpoint(websocket: WebSocket, token: str = None) -> None:
+    # If security token is configured, check it before accepting connection
+    if settings.api_token:
+        if not token or token != settings.api_token:
+            logger.warning(f"Unauthorized WebSocket connection attempt: token={token}")
+            await websocket.close(code=4003) # 4003 is a standard WebSocket forbidden code
+            return
+
     await websocket.accept()
 
     host = getattr(websocket.client, "host", None) or "unknown"
