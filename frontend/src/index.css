@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* --- Palette --- */
+  --clr-bg:           #08090d;       /* near-black background */
+  --clr-surface:      #111318;       /* card / panel surfaces */
+  --clr-surface-2:    #1a1d26;       /* elevated surfaces */
+  --clr-border:       #ffffff14;     /* subtle dividers */
+
+  --clr-accent:       #6c63ff;       /* primary purple accent */
+  --clr-accent-glow:  #6c63ff55;     /* accent with alpha for glows */
+  --clr-accent-2:     #00d4aa;       /* teal secondary accent */
+  --clr-danger:       #ff4d6d;       /* error / interrupt red */
+  --clr-warning:      #ffb347;       /* warning amber */
+
+  --clr-text:         #e8eaf0;       /* primary text */
+  --clr-text-muted:   #7a7f9a;       /* secondary/muted text */
+  --clr-text-faint:   #3a3f55;       /* very faint labels */
+
+  /* --- Typography --- */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* --- Spacing scale (8pt grid) --- */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 20px;  --sp-6: 24px;  --sp-8: 32px;  --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px;
+
+  /* --- Border radii --- */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-full: 9999px;
+
+  /* --- Shadows / Glows --- */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+  --glow-accent: 0 0 40px var(--clr-accent-glow);
+  --glow-danger: 0 0 24px rgba(255,77,109,0.35);
+
+  /* --- Transitions --- */
+  --t-fast:   120ms ease;
+  --t-normal: 240ms ease;
+  --t-slow:   400ms ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* --- Utilities --- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.surface {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+}
+
+.glow {
+  box-shadow: var(--glow-accent);
+}
+
+.text-muted {
+  color: var(--clr-text-muted);
+}
+
+.text-accent {
+  color: var(--clr-accent);
+}
+
+.text-danger {
+  color: var(--clr-danger);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Layout --- */
+.app-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--sp-6);
+  gap: var(--sp-6);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.app-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* --- Animations --- */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes orb-speak {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-pulse {
+  animation: orb-breathe 2s infinite ease-in-out;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

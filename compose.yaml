@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:7860" # Map production port 7860 to local port 8000
+    environment:
+      - SMITH_ASR_DEVICE=cpu
+      - SMITH_TTS_MODEL=mock
+
+  # Local dev alternative (runs backend dynamically)
+  dev-backend:
+    image: python:3.11-slim
+    working_dir: /app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - SMITH_ASR_DEVICE=cpu
+      - SMITH_TTS_MODEL=mock
+    command: >
+      bash -c "apt-get update && apt-get install -y libsndfile1 ffmpeg &&
+      pip install -r requirements.txt &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"

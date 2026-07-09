@@ -1,0 +1,33 @@
+# Node / Frontend
+node_modules/
+dist/
+.eslintcache
+
+# Python / Backend
+.venv/
+venv/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.env
+
+# Models Cache (local downloads)
+*.onnx
+voices.json
+.cache/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Agent Workspace artifacts
+.agents/
+.gemini/
