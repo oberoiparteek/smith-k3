@@ -219,12 +219,31 @@ To maintain a natural conversation flow, the Target Turn-Around Latency must be 
 
 ---
 
-## 5. Deployment Setup on Hugging Face Spaces
+## 5. Deployment Setup (Vercel Frontend + Google Colab Backend)
 
-To deploy this configuration on Hugging Face, run the entire app using a multi-stage `Dockerfile`.
+To deploy the Voice-to-Voice agent for free with GPU acceleration, the project uses a split deployment model:
+1. **Frontend (Vercel)**: Hosts the Vite + React client globally.
+2. **Backend (Google Colab)**: Runs the FastAPI server on a free Nvidia T4 GPU, tunneling WebSocket connections securely via `ngrok`.
 
-1. **Docker Layout:**
-   - **Frontend Stage:** Node environment to build the React application (`npm run build`). Outputs static files.
-   - **Backend Stage:** Installs Python runtime, C++ system libraries (for whisper/VAD engines), and installs standard Python project requirements.
-   - **Final Combine:** Serves static frontend files through FastAPI's static library (`StaticFiles`) on port `7860`.
-2. **Special Hugging Face Variables:** Set the platform Space configuration in the `README.md` frontmatter metadata to launch correctly in a Docker space.
+---
+
+### 5.1 Backend: Google Colab Setup
+The repository includes a ready-to-run notebook at the root: [colab_backend.ipynb](file:///Users/parteekkumar/Documents/practice_workspace/smith-k3/colab_backend.ipynb).
+
+1. Upload `colab_backend.ipynb` to your **Google Drive** or open it directly in Colab.
+2. Add your `NGROK_AUTHTOKEN` to **Colab Secrets** (the Key icon on the left panel) and enable Notebook Access.
+3. Claims a free permanent static domain (like `bacterium-cut-iodize.ngrok-free.dev`) in your **ngrok Dashboard** under **Cloud Edge -> Domains**.
+4. Run the Colab notebook. The script will tunnel port 8000 and print the public WebSocket endpoint:
+   `wss://your-name.ngrok-free.dev/ws`
+
+---
+
+### 5.2 Frontend: Vercel Setup
+1. Import your GitHub repository into your **Vercel Dashboard**.
+2. Set the **Root Directory** to `frontend`.
+3. Set the **Application Preset** to `Vite`.
+4. In the **Environment Variables** section, add:
+   * **Key**: `VITE_WS_URL`
+   * **Value**: `wss://your-name.ngrok-free.dev/ws`
+5. Click **Deploy**. Vercel will compile the React code and link it dynamically to your Colab GPU instance.
+
